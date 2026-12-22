@@ -7,7 +7,13 @@
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "forceConsistentCasingInFileNames": true,
-    "outDir": "dist"
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true
   },
-  "include": ["src", "prisma", "test"]
+  "include": [
+    "src",
+    "prisma",
+    "test"
+  ]
 }
