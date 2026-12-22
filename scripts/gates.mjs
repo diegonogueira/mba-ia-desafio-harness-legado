@@ -4,8 +4,10 @@
 import { spawn } from 'node:child_process'
 import fs from 'node:fs'
 import { createRequire } from 'node:module'
+import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { conferirDocs } from '../harness/conferir-docs.mjs'
 
 const RAIZ = fs.realpathSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'))
 const LIMITE_MS = 180000
@@ -102,14 +104,21 @@ async function lint() {
 // ---------- G3 ----------
 
 async function testes() {
-  const r = await rodar(naRaiz('api/node_modules/vitest/vitest.mjs'), ['run', '--reporter=json', '--allowOnly=false'], naRaiz('api'))
-  const resultado = lerJson(r.saida)
+  // Sem outputFile, o Vitest 5 grava o relatório dentro de api/ e não escreve nada na saída.
+  const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'balcao-g3-'))
+  const relatorio = path.join(pasta, 'resultado.json')
+  const args = ['run', '--reporter=json', `--outputFile=${relatorio}`, '--allowOnly=false']
+  const r = await rodar(naRaiz('api/node_modules/vitest/vitest.mjs'), args, naRaiz('api'))
+  const resultado = fs.existsSync(relatorio) ? lerJson(fs.readFileSync(relatorio, 'utf8')) : null
+  fs.rmSync(pasta, { recursive: true, force: true })
+  // Sem relatório não há prova de que os testes rodaram, mesmo com código 0.
+  if (!resultado) return conferirQuebra('G3', 'api/vitest.config.mts', violacoes.length, { ...r, codigo: 1 })
   let achou = 0
   const falhar = (arquivo, detalhe) => {
     achou++
     acusar('G3', relativo(arquivo), detalhe)
   }
-  for (const arquivo of resultado?.testResults ?? []) {
+  for (const arquivo of resultado.testResults) {
     const ruins = arquivo.assertionResults.filter((t) => t.status !== 'passed')
     for (const t of ruins) falhar(arquivo.name, `${t.fullName}: ${t.status === 'failed' ? t.failureMessages[0] : 'teste pulado'}`)
     if (arquivo.status !== 'passed' && ruins.length === 0) falhar(arquivo.name, arquivo.message || 'o arquivo não rodou')
@@ -189,6 +198,10 @@ async function codigoMorto() {
   )
 }
 
+// ---------- B4 ----------
+
+const documentos = async () => conferirDocs(RAIZ, (arquivo, detalhe) => acusar('B4', arquivo, detalhe))
+
 // ---------- execução ----------
 
 const GRUPOS = {
@@ -197,6 +210,7 @@ const GRUPOS = {
   testes: ['G3', testes],
   arquitetura: ['G4 G6 G7 G8 G9 B2', arquitetura],
   'codigo-morto': ['G10', codigoMorto],
+  documentos: ['B4', documentos],
 }
 
 const pedidos = process.argv.slice(2)
