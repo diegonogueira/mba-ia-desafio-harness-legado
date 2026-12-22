@@ -1,0 +1,3 @@
+# Guia antigo
+
+Rode `cd api && npm run migrate` e crie a rota em `api/src/controllers/`.

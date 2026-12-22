@@ -1,0 +1,4 @@
+/** @public */
+export function prazoAntigo(horas: number): number {
+  return horas * 2
+}

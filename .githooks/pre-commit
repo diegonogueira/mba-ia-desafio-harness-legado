@@ -1,0 +1,23 @@
+#!/bin/sh
+# Roda antes de cada commit e o bloqueia se algum gate falhar.
+# Ativado por scripts/subir.mjs (git config core.hooksPath .githooks).
+raiz=$(git rev-parse --show-toplevel) || exit 1
+cd "$raiz" || exit 1
+
+# Os gates leem o disco. Se um arquivo do commit tem outra versão no disco, eles aprovariam um
+# conteúdo diferente do que vai ser gravado.
+divergentes=$(git status --porcelain -- api web harness scripts docs AGENTS.md | grep -E '^[MARC][MD]')
+if [ -n "$divergentes" ]; then
+  echo "Commit bloqueado: arquivos com parte das mudanças fora do commit. Use git add ou git stash -k." >&2
+  echo "$divergentes" >&2
+  exit 1
+fi
+
+# O Git exporta GIT_DIR e afins para o hook; as ferramentas não devem herdá-los.
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX
+
+#    tipo: G1 | lint: G2, G5, B1, B3 | testes: G3 | arquitetura: G4, G6 a G9, B2 | codigo-morto: G10 | documentos: B4
+if ! node scripts/gates.mjs tipos lint testes arquitetura codigo-morto documentos; then
+  echo "Commit bloqueado pelos gates." >&2
+  exit 1
+fi

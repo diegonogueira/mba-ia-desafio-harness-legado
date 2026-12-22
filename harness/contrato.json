@@ -1,0 +1,930 @@
+[
+ {
+  "nome": "health",
+  "status": 200,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"status\":\"ok\",\"db\":\"ok\"}"
+ },
+ {
+  "nome": "404",
+  "status": 404,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"not_found\",\"message\":\"Rota não encontrada\"}"
+ },
+ {
+  "nome": "404 raiz",
+  "status": 404,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"not_found\",\"message\":\"Rota não encontrada\"}"
+ },
+ {
+  "nome": "options",
+  "status": 204,
+  "h": {
+   "content-type": null,
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin, Access-Control-Request-Headers",
+   "x-powered-by": "Express"
+  },
+  "body": ""
+ },
+ {
+  "nome": "json ruim",
+  "status": 400,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"bad_request\",\"message\":\"JSON inválido\"}"
+ },
+ {
+  "nome": "login vazio",
+  "status": 422,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"validation_error\",\"message\":\"Invalid input: expected string, received undefined\"}"
+ },
+ {
+  "nome": "login sem corpo",
+  "status": 422,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"validation_error\",\"message\":\"Invalid input: expected string, received undefined\"}"
+ },
+ {
+  "nome": "reg vazio",
+  "status": 422,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"validation_error\",\"message\":\"Invalid input: expected string, received undefined\"}"
+ },
+ {
+  "nome": "reg nome",
+  "status": 422,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"validation_error\",\"message\":\"Nome é obrigatório\"}"
+ },
+ {
+  "nome": "reg email",
+  "status": 422,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"validation_error\",\"message\":\"E-mail inválido\"}"
+ },
+ {
+  "nome": "reg curta",
+  "status": 422,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"validation_error\",\"message\":\"A senha precisa ter pelo menos 8 caracteres\"}"
+ },
+ {
+  "nome": "reg admin",
+  "status": 201,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"id\":\"ID0\",\"name\":\"Zé\",\"email\":\"EMAIL\",\"role\":\"customer\"}"
+ },
+ {
+  "nome": "reg repetido",
+  "status": 409,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"email_taken\",\"message\":\"E-mail já cadastrado\"}"
+ },
+ {
+  "nome": "login c",
+  "status": 200,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"token\":\"JWT\",\"user\":{\"id\":\"ID0\",\"name\":\"Zé\",\"email\":\"EMAIL\",\"role\":\"customer\"}}"
+ },
+ {
+  "nome": "login ag",
+  "status": 200,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"token\":\"JWT\",\"user\":{\"id\":\"ID1\",\"name\":\"Ana Atendente\",\"email\":\"agente@balcao.dev\",\"role\":\"agent\"}}"
+ },
+ {
+  "nome": "login ad",
+  "status": 200,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"token\":\"JWT\",\"user\":{\"id\":\"ID2\",\"name\":\"Admin\",\"email\":\"admin@balcao.dev\",\"role\":\"admin\"}}"
+ },
+ {
+  "nome": "me",
+  "status": 200,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"id\":\"ID0\",\"name\":\"Zé\",\"email\":\"EMAIL\",\"role\":\"customer\"}"
+ },
+ {
+  "nome": "basic",
+  "status": 401,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"unauthorized\",\"message\":\"Token ausente\"}"
+ },
+ {
+  "nome": "me ruim",
+  "status": 401,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"unauthorized\",\"message\":\"Token inválido\"}"
+ },
+ {
+  "nome": "cria",
+  "status": 201,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"id\":\"ID3\",\"title\":\"Fatura urgente\",\"description\":\"Paguei duas vezes a fatura\",\"status\":\"open\",\"category\":null,\"priority\":null,\"triageStatus\":\"pending\",\"customerId\":\"ID0\",\"assigneeId\":null,\"createdAt\":\"DATA\",\"updatedAt\":\"DATA\"}"
+ },
+ {
+  "nome": "ag cria",
+  "status": 403,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"forbidden\",\"message\":\"Só clientes podem abrir chamados\"}"
+ },
+ {
+  "nome": "cria nulo",
+  "status": 400,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"bad_request\",\"message\":\"JSON inválido\"}"
+ },
+ {
+  "nome": "cria array",
+  "status": 422,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"validation_error\",\"message\":\"Invalid input: expected object, received array\"}"
+ },
+ {
+  "nome": "cria tipos",
+  "status": 422,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"validation_error\",\"message\":\"Invalid input: expected string, received number\"}"
+ },
+ {
+  "nome": "sem corpo",
+  "status": 422,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"validation_error\",\"message\":\"Invalid input: expected string, received undefined\"}"
+ },
+ {
+  "nome": "lista",
+  "status": 200,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"items\":[{\"id\":\"ID3\",\"title\":\"Fatura urgente\",\"description\":\"Paguei duas vezes a fatura\",\"status\":\"open\",\"category\":null,\"priority\":null,\"triageStatus\":\"pending\",\"customerId\":\"ID0\",\"assigneeId\":null,\"createdAt\":\"DATA\",\"updatedAt\":\"DATA\"}],\"page\":1,\"pageSize\":20,\"total\":1}"
+ },
+ {
+  "nome": "lista?page=0",
+  "status": 200,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"items\":[{\"id\":\"ID3\",\"title\":\"Fatura urgente\",\"description\":\"Paguei duas vezes a fatura\",\"status\":\"open\",\"category\":null,\"priority\":null,\"triageStatus\":\"pending\",\"customerId\":\"ID0\",\"assigneeId\":null,\"createdAt\":\"DATA\",\"updatedAt\":\"DATA\"}],\"page\":1,\"pageSize\":20,\"total\":1}"
+ },
+ {
+  "nome": "lista?page=-3",
+  "status": 200,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"items\":[{\"id\":\"ID3\",\"title\":\"Fatura urgente\",\"description\":\"Paguei duas vezes a fatura\",\"status\":\"open\",\"category\":null,\"priority\":null,\"triageStatus\":\"pending\",\"customerId\":\"ID0\",\"assigneeId\":null,\"createdAt\":\"DATA\",\"updatedAt\":\"DATA\"}],\"page\":1,\"pageSize\":20,\"total\":1}"
+ },
+ {
+  "nome": "lista?page=abc",
+  "status": 200,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"items\":[{\"id\":\"ID3\",\"title\":\"Fatura urgente\",\"description\":\"Paguei duas vezes a fatura\",\"status\":\"open\",\"category\":null,\"priority\":null,\"triageStatus\":\"pending\",\"customerId\":\"ID0\",\"assigneeId\":null,\"createdAt\":\"DATA\",\"updatedAt\":\"DATA\"}],\"page\":1,\"pageSize\":20,\"total\":1}"
+ },
+ {
+  "nome": "lista?page=2&page=3",
+  "status": 200,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"items\":[],\"page\":2,\"pageSize\":20,\"total\":1}"
+ },
+ {
+  "nome": "lista?page[a]=1",
+  "status": 200,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"items\":[{\"id\":\"ID3\",\"title\":\"Fatura urgente\",\"description\":\"Paguei duas vezes a fatura\",\"status\":\"open\",\"category\":null,\"priority\":null,\"triageStatus\":\"pending\",\"customerId\":\"ID0\",\"assigneeId\":null,\"createdAt\":\"DATA\",\"updatedAt\":\"DATA\"}],\"page\":1,\"pageSize\":20,\"total\":1}"
+ },
+ {
+  "nome": "lista?page[toString]=x",
+  "status": 500,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"internal_error\",\"message\":\"Erro interno\"}"
+ },
+ {
+  "nome": "lista?page=1.9",
+  "status": 200,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"items\":[{\"id\":\"ID3\",\"title\":\"Fatura urgente\",\"description\":\"Paguei duas vezes a fatura\",\"status\":\"open\",\"category\":null,\"priority\":null,\"triageStatus\":\"pending\",\"customerId\":\"ID0\",\"assigneeId\":null,\"createdAt\":\"DATA\",\"updatedAt\":\"DATA\"}],\"page\":1,\"pageSize\":20,\"total\":1}"
+ },
+ {
+  "nome": "lista?status=",
+  "status": 200,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"items\":[{\"id\":\"ID3\",\"title\":\"Fatura urgente\",\"description\":\"Paguei duas vezes a fatura\",\"status\":\"open\",\"category\":null,\"priority\":null,\"triageStatus\":\"pending\",\"customerId\":\"ID0\",\"assigneeId\":null,\"createdAt\":\"DATA\",\"updatedAt\":\"DATA\"}],\"page\":1,\"pageSize\":20,\"total\":1}"
+ },
+ {
+  "nome": "lista?status=zzz",
+  "status": 422,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"validation_error\",\"message\":\"Status inválido\"}"
+ },
+ {
+  "nome": "lista?status=open",
+  "status": 200,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"items\":[{\"id\":\"ID3\",\"title\":\"Fatura urgente\",\"description\":\"Paguei duas vezes a fatura\",\"status\":\"open\",\"category\":null,\"priority\":null,\"triageStatus\":\"pending\",\"customerId\":\"ID0\",\"assigneeId\":null,\"createdAt\":\"DATA\",\"updatedAt\":\"DATA\"}],\"page\":1,\"pageSize\":20,\"total\":1}"
+ },
+ {
+  "nome": "lista?status=open&status=open",
+  "status": 422,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"validation_error\",\"message\":\"Status inválido\"}"
+ },
+ {
+  "nome": "lista?status[a]=open",
+  "status": 422,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"validation_error\",\"message\":\"Status inválido\"}"
+ },
+ {
+  "nome": "lista?page=1e9",
+  "status": 200,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"items\":[{\"id\":\"ID3\",\"title\":\"Fatura urgente\",\"description\":\"Paguei duas vezes a fatura\",\"status\":\"open\",\"category\":null,\"priority\":null,\"triageStatus\":\"pending\",\"customerId\":\"ID0\",\"assigneeId\":null,\"createdAt\":\"DATA\",\"updatedAt\":\"DATA\"}],\"page\":1,\"pageSize\":20,\"total\":1}"
+ },
+ {
+  "nome": "detalhe",
+  "status": 200,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"id\":\"ID3\",\"title\":\"Fatura urgente\",\"description\":\"Paguei duas vezes a fatura\",\"status\":\"open\",\"category\":null,\"priority\":null,\"triageStatus\":\"pending\",\"customerId\":\"ID0\",\"assigneeId\":null,\"createdAt\":\"DATA\",\"updatedAt\":\"DATA\",\"replies\":[],\"attachments\":[]}"
+ },
+ {
+  "nome": "detalhe nada",
+  "status": 404,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"not_found\",\"message\":\"Chamado não encontrado\"}"
+ },
+ {
+  "nome": "put",
+  "status": 404,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"not_found\",\"message\":\"Rota não encontrada\"}"
+ },
+ {
+  "nome": "sug cliente",
+  "status": 403,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"forbidden\",\"message\":\"Só atendentes e admins podem pedir sugestão\"}"
+ },
+ {
+  "nome": "sug cliente nada",
+  "status": 403,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"forbidden\",\"message\":\"Só atendentes e admins podem pedir sugestão\"}"
+ },
+ {
+  "nome": "sug ag nada",
+  "status": 404,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"not_found\",\"message\":\"Chamado não encontrado\"}"
+ },
+ {
+  "nome": "sug",
+  "status": 200,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"suggestion\":\"Olá, Zé! Recebemos o seu chamado \\\"Fatura urgente\\\" e a nossa equipe já está analisando.\"}"
+ },
+ {
+  "nome": "sug adm",
+  "status": 200,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"suggestion\":\"Olá, Zé! Recebemos o seu chamado \\\"Fatura urgente\\\" e a nossa equipe já está analisando.\"}"
+ },
+ {
+  "nome": "resolve aberto ag",
+  "status": 403,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"forbidden\",\"message\":\"Só quem assumiu o chamado pode resolver\"}"
+ },
+ {
+  "nome": "resolve aberto adm",
+  "status": 409,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"invalid_transition\",\"message\":\"Só chamado em andamento pode ser resolvido\"}"
+ },
+ {
+  "nome": "resolve cli",
+  "status": 403,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"forbidden\",\"message\":\"Só atendentes e admins resolvem chamados\"}"
+ },
+ {
+  "nome": "assign cli",
+  "status": 403,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"forbidden\",\"message\":\"Só atendentes e admins assumem chamados\"}"
+ },
+ {
+  "nome": "assign nada",
+  "status": 404,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"not_found\",\"message\":\"Chamado não encontrado\"}"
+ },
+ {
+  "nome": "reply vazia",
+  "status": 422,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"validation_error\",\"message\":\"A resposta não pode ser vazia\"}"
+ },
+ {
+  "nome": "reply nula",
+  "status": 422,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"validation_error\",\"message\":\"Invalid input: expected string, received undefined\"}"
+ },
+ {
+  "nome": "reply longa",
+  "status": 422,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"validation_error\",\"message\":\"A resposta pode ter no máximo 5000 caracteres\"}"
+ },
+ {
+  "nome": "reply nada",
+  "status": 404,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"not_found\",\"message\":\"Chamado não encontrado\"}"
+ },
+ {
+  "nome": "reply",
+  "status": 201,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"id\":\"ID4\",\"ticketId\":\"ID3\",\"authorId\":\"ID0\",\"body\":\"oi\",\"createdAt\":\"DATA\",\"author\":{\"id\":\"ID0\",\"name\":\"Zé\",\"role\":\"customer\"}}"
+ },
+ {
+  "nome": "anexo",
+  "status": 201,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"id\":\"ID5\",\"ticketId\":\"ID3\",\"uploaderId\":\"ID0\",\"originalName\":\"relatÃ³rio \\\"x\\\".txt\",\"storedName\":\"ID6.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":4,\"createdAt\":\"DATA\"}"
+ },
+ {
+  "nome": "anexo campo",
+  "status": 422,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"validation_error\",\"message\":\"Unexpected file field\"}"
+ },
+ {
+  "nome": "anexo sem arq",
+  "status": 422,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"validation_error\",\"message\":\"Envie o arquivo no campo file\"}"
+ },
+ {
+  "nome": "anexo json",
+  "status": 422,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"validation_error\",\"message\":\"Envie o arquivo no campo file\"}"
+ },
+ {
+  "nome": "anexo gif",
+  "status": 415,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"unsupported_type\",\"message\":\"Tipo de arquivo não suportado\"}"
+ },
+ {
+  "nome": "anexo nada",
+  "status": 404,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"not_found\",\"message\":\"Chamado não encontrado\"}"
+ },
+ {
+  "nome": "anexo multipart ruim",
+  "status": 500,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"internal_error\",\"message\":\"Erro interno\"}"
+ },
+ {
+  "nome": "baixa",
+  "status": 200,
+  "h": {
+   "content-type": "text/plain",
+   "content-disposition": "attachment; filename=\"relat__rio x.txt\"; filename*=UTF-8''relat%C3%83%C2%B3rio%20%22x%22.txt",
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "olá"
+ },
+ {
+  "nome": "baixa nada",
+  "status": 404,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"not_found\",\"message\":\"Anexo não encontrado\"}"
+ },
+ {
+  "nome": "baixa sem token",
+  "status": 401,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"unauthorized\",\"message\":\"Token ausente\"}"
+ },
+ {
+  "nome": "assign",
+  "status": 200,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"id\":\"ID3\",\"title\":\"Fatura urgente\",\"description\":\"Paguei duas vezes a fatura\",\"status\":\"in_progress\",\"category\":null,\"priority\":null,\"triageStatus\":\"pending\",\"customerId\":\"ID0\",\"assigneeId\":\"ID1\",\"createdAt\":\"DATA\",\"updatedAt\":\"DATA\"}"
+ },
+ {
+  "nome": "assign de novo",
+  "status": 200,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"id\":\"ID3\",\"title\":\"Fatura urgente\",\"description\":\"Paguei duas vezes a fatura\",\"status\":\"in_progress\",\"category\":null,\"priority\":null,\"triageStatus\":\"pending\",\"customerId\":\"ID0\",\"assigneeId\":\"ID2\",\"createdAt\":\"DATA\",\"updatedAt\":\"DATA\"}"
+ },
+ {
+  "nome": "resolve outro",
+  "status": 403,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"forbidden\",\"message\":\"Só quem assumiu o chamado pode resolver\"}"
+ },
+ {
+  "nome": "resolve",
+  "status": 200,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"id\":\"ID3\",\"title\":\"Fatura urgente\",\"description\":\"Paguei duas vezes a fatura\",\"status\":\"resolved\",\"category\":null,\"priority\":null,\"triageStatus\":\"pending\",\"customerId\":\"ID0\",\"assigneeId\":\"ID2\",\"createdAt\":\"DATA\",\"updatedAt\":\"DATA\"}"
+ },
+ {
+  "nome": "assign resolvido",
+  "status": 409,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"invalid_transition\",\"message\":\"Chamado resolvido não pode ser assumido\"}"
+ },
+ {
+  "nome": "reabre",
+  "status": 201,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"id\":\"ID7\",\"ticketId\":\"ID3\",\"authorId\":\"ID0\",\"body\":\"voltou\",\"createdAt\":\"DATA\",\"author\":{\"id\":\"ID0\",\"name\":\"Zé\",\"role\":\"customer\"}}"
+ },
+ {
+  "nome": "detalhe final",
+  "status": 200,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"id\":\"ID3\",\"title\":\"Fatura urgente\",\"description\":\"Paguei duas vezes a fatura\",\"status\":\"open\",\"category\":\"billing\",\"priority\":\"urgent\",\"triageStatus\":\"done\",\"customerId\":\"ID0\",\"assigneeId\":\"ID2\",\"createdAt\":\"DATA\",\"updatedAt\":\"DATA\",\"replies\":[{\"id\":\"ID4\",\"ticketId\":\"ID3\",\"authorId\":\"ID0\",\"body\":\"oi\",\"createdAt\":\"DATA\",\"author\":{\"id\":\"ID0\",\"name\":\"Zé\",\"role\":\"customer\"}},{\"id\":\"ID7\",\"ticketId\":\"ID3\",\"authorId\":\"ID0\",\"body\":\"voltou\",\"createdAt\":\"DATA\",\"author\":{\"id\":\"ID0\",\"name\":\"Zé\",\"role\":\"customer\"}}],\"attachments\":[{\"id\":\"ID5\",\"ticketId\":\"ID3\",\"uploaderId\":\"ID0\",\"originalName\":\"relatÃ³rio \\\"x\\\".txt\",\"storedName\":\"ID6.txt\",\"mimeType\":\"text/plain\",\"sizeBytes\":4,\"createdAt\":\"DATA\"}]}"
+ },
+ {
+  "nome": "stats cli",
+  "status": 403,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"forbidden\",\"message\":\"Sem permissão\"}"
+ },
+ {
+  "nome": "stats ag",
+  "status": 403,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"forbidden\",\"message\":\"Sem permissão\"}"
+ },
+ {
+  "nome": "stats sem",
+  "status": 401,
+  "h": {
+   "content-type": "application/json; charset=utf-8",
+   "content-disposition": null,
+   "access-control-allow-headers": null,
+   "vary": "Origin",
+   "x-powered-by": "Express"
+  },
+  "body": "{\"error\":\"unauthorized\",\"message\":\"Token ausente\"}"
+ },
+ {
+  "nome": "stats chaves",
+  "body": "{\"byStatus\":[\"open\",\"in_progress\",\"resolved\"],\"byCategory\":[\"billing\",\"technical\",\"account\",\"other\",\"untriaged\"],\"byPriority\":[\"low\",\"medium\",\"high\",\"urgent\",\"untriaged\"]}"
+ }
+]
