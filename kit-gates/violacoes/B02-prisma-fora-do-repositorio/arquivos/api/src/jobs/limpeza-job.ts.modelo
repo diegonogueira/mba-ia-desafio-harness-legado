@@ -1,0 +1,8 @@
+import { PrismaClient } from '@prisma/client'
+
+const banco = new PrismaClient()
+
+export async function apagarResolvidos(): Promise<number> {
+  const { count } = await banco.ticket.deleteMany({ where: { status: 'resolved' } })
+  return count
+}

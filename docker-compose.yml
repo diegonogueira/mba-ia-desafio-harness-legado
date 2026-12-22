@@ -1,14 +1,22 @@
+# Um Postgres por cópia do repositório. Quem define o projeto, a porta e o nome do banco é
+# scripts/subir.mjs; não rode docker compose direto.
 services:
-  db:
+  banco:
     image: postgres:16
     environment:
       POSTGRES_USER: balcao
       POSTGRES_PASSWORD: balcao
-      POSTGRES_DB: balcao
+      POSTGRES_DB: ${BALCAO_BANCO:?suba com node scripts/subir.mjs}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:${BALCAO_PORTA_BANCO:?suba com node scripts/subir.mjs}:5432"
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - dados:/var/lib/postgresql/data
+    healthcheck:
+      # Pela rede: durante a criação do banco, o Postgres só atende pelo socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "balcao"]
+      interval: 1s
+      timeout: 3s
+      retries: 60
 
 volumes:
-  pgdata:
+  dados:
