@@ -176,9 +176,39 @@ const TIPO_KNIP = {
   duplicates: 'export duplicado',
 }
 
+const CODIGO = /\.[cm]?[jt]sx?$/
+
+function arquivosDe(pasta) {
+  return fs
+    .readdirSync(naRaiz(pasta), { recursive: true, withFileTypes: true })
+    .filter((item) => item.isFile() && !relativo(item.parentPath).split('/').includes('node_modules'))
+    .map((item) => path.join(item.parentPath, item.name))
+}
+
+// O que o knip não vê: arquivo que não é código (CSS, JSON, imagem) sem ninguém que o importe, e
+// pacote em optionalDependencies ou peerDependencies.
+function complementarKnip(pasta) {
+  const fontes = [...arquivosDe(pasta).filter((f) => CODIGO.test(f) || /\.(css|html)$/.test(f))]
+  const citados = new Set()
+  const textos = fontes.map((fonte) => {
+    const texto = fs.readFileSync(fonte, 'utf8')
+    for (const m of texto.matchAll(/['"(](\.{1,2}\/[^'"()\s]+)['")]/g)) citados.add(path.resolve(path.dirname(fonte), m[1].replace(/\?.*$/, '')))
+    return texto
+  })
+  for (const arquivo of arquivosDe(`${pasta}/src`)) {
+    if (!CODIGO.test(arquivo) && !citados.has(arquivo)) acusar('G10', relativo(arquivo), 'arquivo sem uso')
+  }
+  const pacote = JSON.parse(fs.readFileSync(naRaiz(pasta, 'package.json'), 'utf8'))
+  for (const nome of Object.keys({ ...pacote.optionalDependencies, ...pacote.peerDependencies })) {
+    const usado = textos.some((t) => [`'${nome}'`, `"${nome}"`, `'${nome}/`, `"${nome}/`].some((trecho) => t.includes(trecho)))
+    if (!usado) acusar('G10', `${pasta}/package.json`, `dependência sem uso: ${nome}`)
+  }
+}
+
 async function codigoMorto() {
   await Promise.all(
     ['api', 'web'].map(async (pasta) => {
+      complementarKnip(pasta)
       const args = ['--config', `../harness/knip.${pasta}.json`, '--reporter', 'json', '--no-progress', '--no-config-hints']
       args.push('--include', Object.keys(TIPO_KNIP).filter((t) => t !== 'optionalPeerDependencies').join(','))
       const r = await rodar(naRaiz('harness/node_modules/knip/bin/knip.js'), args, naRaiz(pasta))
